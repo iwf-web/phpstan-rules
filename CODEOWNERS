@@ -2,3 +2,9 @@
 
 # These owners will be the default owners for everything in the repo.
 * @Oliver-Zieschang
+
+# Files Dependabot manages — @iwf-web/ci (the bot user) can also review,
+# so the bot's auto-approval satisfies the code-owner requirement on these paths.
+/composer.json @Oliver-Zieschang @iwf-web/ci
+/.github/workflows/ @Oliver-Zieschang @iwf-web/ci
+/.devcontainer/ @Oliver-Zieschang @iwf-web/ci
