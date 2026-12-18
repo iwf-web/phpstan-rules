@@ -1,0 +1,9 @@
+# https://docs.github.com/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners
+# The last matching pattern wins, and one of its owners has to approve.
+
+* @Oliver-Zieschang
+
+# What Dependabot updates: the bot in @iwf-web/CI approves those pull requests, and its approval has to count.
+/.github/workflows/ @Oliver-Zieschang @iwf-web/CI
+/.devcontainer/ @Oliver-Zieschang @iwf-web/CI
+/composer.json @Oliver-Zieschang @iwf-web/CI
