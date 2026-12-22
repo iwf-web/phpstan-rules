@@ -5,7 +5,7 @@
  *
  * @package   PHPStan Rules
  * @author    IWF Web Solutions <web-solutions@iwf.ch>
- * @copyright Copyright (c) 2025-2026 IWF Web Solutions <web-solutions@iwf.ch>
+ * @copyright Copyright (c) 2026 IWF Web Solutions <web-solutions@iwf.ch>
  * @license   https://github.com/iwf-web/phpstan-rules/blob/main/LICENSE.txt MIT License
  * @link      https://github.com/iwf-web/phpstan-rules
  */
@@ -17,13 +17,20 @@ use IWFWeb\CodingStandard\IWFWebStandardSet;
 use PhpCsFixer\Config;
 use PhpCsFixer\Finder;
 
-$year = date('Y');
+// The years and the holder come from LICENSE.txt, so a new year changes nothing until the license does.
+preg_match(
+    '/Copyright \(c\) ([0-9][0-9,\s-]*[0-9])\s+(.+)/',
+    (string) file_get_contents(__DIR__.'/LICENSE.txt'),
+    $copyright,
+);
+[, $years, $name] = $copyright;
+
 $header = <<<EOF
     PHPStan Rules
 
     @package   PHPStan Rules
-    @author    IWF Web Solutions <web-solutions@iwf.ch>
-    @copyright Copyright (c) 2025-{$year} IWF Web Solutions <web-solutions@iwf.ch>
+    @author    {$name} <web-solutions@iwf.ch>
+    @copyright Copyright (c) {$years} {$name} <web-solutions@iwf.ch>
     @license   https://github.com/iwf-web/phpstan-rules/blob/main/LICENSE.txt MIT License
     @link      https://github.com/iwf-web/phpstan-rules
     EOF;
