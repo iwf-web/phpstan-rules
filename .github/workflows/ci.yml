@@ -109,19 +109,21 @@ jobs:
           path: coverage.xml
           retention-days: ${{ github.ref == 'refs/heads/main' && 0 || 7 }}
 
-  sonarqube:
-    runs-on: ubuntu-latest
-    name: Sonar
-    if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/develop')
-    needs: [coverage]
-    steps:
-      - uses: actions/checkout@v7
-      - name: Download coverage
-        uses: actions/download-artifact@v8
-        with:
-          name: coverage-report
-      - name: SonarQube Scan
-        uses: SonarSource/sonarqube-scan-action@v9
-        env:
-          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
-          SONAR_HOST_URL: ${{ vars.SONAR_HOST_URL }}
+  # Off: the Sonar server only answers from inside the company network, so the scan fails with a
+  # 403 on GitHub's runners. To use it again, run it on a runner that can reach the server.
+  # sonarqube:
+  #   runs-on: ubuntu-latest
+  #   name: Sonar
+  #   if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/develop')
+  #   needs: [coverage]
+  #   steps:
+  #     - uses: actions/checkout@v7
+  #     - name: Download coverage
+  #       uses: actions/download-artifact@v8
+  #       with:
+  #         name: coverage-report
+  #     - name: SonarQube Scan
+  #       uses: SonarSource/sonarqube-scan-action@v9
+  #       env:
+  #         SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+  #         SONAR_HOST_URL: ${{ vars.SONAR_HOST_URL }}
